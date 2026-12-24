@@ -7,6 +7,7 @@ import mflix.api.models.UserPrincipal;
 import mflix.api.models.UserRegistry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -25,7 +26,7 @@ public class UserService implements UserDetailsService {
 
   @Autowired private PasswordEncoder passwordEncoder;
 
-  @Autowired private AuthenticationManager authenticationManager;
+  @Autowired @Lazy private AuthenticationManager authenticationManager;
 
   @Autowired private TokenAuthenticationService authService;
 
